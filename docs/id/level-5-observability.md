@@ -31,7 +31,7 @@ Log Anda berformat JSON, sehingga satu baris log bisa diubah menjadi metrik. Buk
 - Filter name: `quota-rejections`
 - Metric namespace: `CampusEvent`; Metric name: `RegistrationRejectedQuota`; Metric value: `1`; Unit: Count.
 
-Inilah alasan mengapa kode Anda menulis `registration_rejected_quota` sebagai `message` tetap, bukan kalimat bebas. Buat satu metric filter lain dari log group `notifier` untuk `{ $.level = "ERROR" }` dengan nama metrik `NotifierErrors`.
+Inilah alasan mengapa kode aplikasi menulis `registration_rejected_quota` sebagai `message` tetap, bukan kalimat bebas. Buat satu metric filter lain dari log group `notifier` untuk `{ $.level = "ERROR" }` dengan nama metrik `NotifierErrors`.
 
 ## Langkah 3 — Alarm (minimal empat)
 

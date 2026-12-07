@@ -29,7 +29,7 @@ Salin struktur ini ke dokumen Anda (Word, Google Docs, atau LaTeX) dan ekspor ke
 
 1. **Diagram arsitektur Level 1** (draw.io atau sejenisnya).
 2. **Tabel access pattern** (6 pola, terisi lengkap).
-3. **Penjelasan desain kunci**: mengapa PK/SK/GSI1 Anda seperti itu.
+3. **Penjelasan desain kunci**: mengapa PK/SK/GSI1 yang disediakan dirancang seperti itu.
 4. **Penjelasan IAM**: setiap *statement* pada policy `events`, dan perbandingan dengan contoh yang buruk.
 5. **Bukti** dari [Level 1](level-1-dynamodb-lambda-apigw.md#bukti-untuk-laporan) dan **latihan "rusakkan"** (galat, di mana ditemukan, berapa lama).
 6. **Jawaban Pertanyaan 1–4** (dengan kata-kata sendiri).

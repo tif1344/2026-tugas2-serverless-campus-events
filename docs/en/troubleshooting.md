@@ -19,12 +19,12 @@ The first habit when something goes wrong: **read the logs first, guess later.**
 |---|---|---|
 | `Runtime.ImportModuleError: No module named 'lambdas'` | The zip structure is wrong, or the handler is wrong | The `lambdas/` folder must be **at the root** of the zip (use `scripts/package.sh`); handler `lambdas.events.handler` |
 | `Handler 'lambda_handler' missing on module 'lambda_function'` | The handler is still the default | *Code → Runtime settings → Edit* → set the handler as in the guide |
-| Log: `NotImplementedError: TODO (Level 1)…` | You have not written that function yet | Complete the `TODO` and run `uv run pytest -m level1` before uploading |
+| Log: `KeyError: 'TABLE_NAME'` | The function's environment variable is not set | *Configuration → Environment variables* → set `TABLE_NAME` (and `GROUP_NAME`) as in the guide |
 | `{"message":"Internal Server Error"}` | Lambda raised an error | Open the function's log group and find the latest `ERROR`/traceback line |
 | Log: `AccessDeniedException … not authorized to perform: dynamodb:Query` | The role policy lacks the action, or `Resource` does not include the **index ARN** | Add the action, and make sure the ARN `…/table/ce-GROUP-table/index/GSI1` is present |
 | Log: `ValidationException: The table does not have the specified index: GSI1` | The index name is wrong, or the index is still *Creating* | Check the name (capital `GSI1`) and wait for the *Active* status |
 | Log: `ResourceNotFoundException` | `TABLE_NAME` is wrong, or the table is in another region | Check the environment variable and the function's region |
-| `GET /events` returns `[]` although there is data | The seed dates have passed (only upcoming events show), or the GSI keys in `keys.py` differ from the stored data | Check the items in *Explore items*; make `event_item_keys` match what `seed.py` used, then seed again |
+| `GET /events` returns `[]` although there is data | The seed dates have passed (only upcoming events show), or you typed items by hand that do not use the keys from `keys.py` | Check the items in *Explore items*; load data with `seed.py` (it uses `keys.py`) instead of typing items yourself |
 | `{"message":"Not Found"}` | The route does not exist, or the stage is wrong | Check the route list; make sure you call the `$default` stage URL (no stage-name prefix) |
 | `{"message":"Forbidden"}` on a public route | An authorizer was attached to that route by mistake | Detach the authorizer from `GET /events`, `GET /events/{id}`, `GET /status` |
 | Browser: *blocked by CORS policy* | The page's origin is not allowed | Set the API CORS origin exactly as in the address bar (including the port) |
@@ -55,7 +55,7 @@ The first habit when something goes wrong: **read the logs first, guess later.**
 | `register` log: `queue_send_failed` + `AccessDenied` | The `register` role lacks `sqs:SendMessage` | Add the `LEVEL3_SendRegistrationMessage` statement and update `QUEUE_URL` |
 | Messages keep coming back although the notifier "succeeds" | *Report batch item failures* is off while the handler returns a failure list, or the handler raises | Enable the option on the trigger; check the log |
 | Creating the trigger fails: *visibility timeout must be ≥ function timeout* | The queue's visibility timeout is smaller than the function's timeout | Set the queue visibility timeout ≥ the function timeout (60 s vs 10 s) |
-| One registration produces two e-mails | The idempotency marker does not work (e.g. the marker key is not unique per `event_id` + `user_id`) | Run `pytest -m level3`; check `notification_marker_key` |
+| One registration produces two e-mails | The same e-mail is subscribed twice to the SNS topic, or the notifier has two SQS triggers, or the notifier's `TABLE_NAME` points at another table (the marker is never found) | Check the topic's *Subscriptions*, the function's *Triggers* list, and the `TABLE_NAME` environment variable; run `pytest -m level3` to make sure the code is unchanged |
 | The EventBridge schedule did not run | The time zone is wrong, or the scheduler role may not invoke the function | Check the time and zone (Asia/Jakarta), and *Schedule → Permissions*; look at the `InvocationAttempts` metric |
 | `reminder` log: `reminder_event_not_found` | The schedule payload is wrong | The payload must be valid JSON: `{"event_id": "e-102"}` |
 | Messages go straight to the DLQ | The notifier raises on every attempt | Check the log, or `SIMULATE_FAILURE` is still `true` |

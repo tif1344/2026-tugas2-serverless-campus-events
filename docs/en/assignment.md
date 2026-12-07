@@ -8,9 +8,9 @@
 
 A university wants an event registration system (seminars, workshops, competitions) that does not fall over when registration opens. Organisers create events with a limited quota, participants log in and register, and every successful registration produces a confirmation email. The day before the event, participants receive a reminder.
 
-Your task is to build that system on AWS. Unlike Assignment 1, this time you **write part of the code** (the Lambda handlers and the table design) and you **prove** that your system is correct, holds up under load, and can be observed through its logs.
+Your task is to build that system on AWS. Unlike Assignment 1, this application has code (the Lambda handlers and the table design) that is **provided complete**. You do not write code. What is graded is your cloud skill: **building, securing, and operating** the system on AWS, **understanding** how its code works, and **proving** that your system is correct, holds up under load, and can be observed through its logs.
 
-The starter code is in the [`app/`](../../app) folder: a ready-made static frontend, plus Lambda handler skeletons with `TODO` parts you must complete. Every group builds the same system, with fictional sample data.
+The starter code is in the [`app/`](../../app) folder: a ready-made static frontend, plus complete Lambda handler code with its automated tests. You must **read and understand** that code (you will be asked about it) but you do not need to change it. Every group builds the same system, with fictional sample data.
 
 The problems this system faces are real industry problems:
 
@@ -24,9 +24,9 @@ The problems this system faces are real industry problems:
 
 After completing this assignment, you can:
 
-1. Design a DynamoDB table from *access patterns*, not from a list of entities.
+1. Read, explain, and test a DynamoDB table design derived from *access patterns*, not from a list of entities.
 2. Build a serverless API with API Gateway and Lambda, using IAM *least privilege*.
-3. Secure an API with Cognito and JWT, and prevent overbooking with a *conditional write*.
+3. Secure an API with Cognito and JWT, and explain and prove that a *conditional write* prevents overbooking.
 4. Decouple slow work with SQS, SNS, and EventBridge, including *retries* and a *dead-letter queue*.
 5. Place a web application behind an Application Load Balancer across two Availability Zones, with a domain and HTTPS.
 6. Observe and diagnose a system with CloudWatch (logs, metrics, alarms, dashboards).

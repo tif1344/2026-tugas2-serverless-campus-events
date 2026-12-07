@@ -21,12 +21,12 @@
 
 ---
 
-## Langkah 1 — Kode: `register.py`, `keys.py`, dan `events.py`
+## Langkah 1 — Baca kode pendaftaran dan buktikan lewat tes
 
-Kerjakan semua `TODO (Level 2)`:
+Kode sudah disediakan. Bacalah:
 
 1. [`keys.py`](../../app/lambdas/keys.py): `registration_key`, `registration_item_keys`, `user_registrations_query`.
-2. [`register.py`](../../app/lambdas/register.py): `register()` dan `my_registrations()`. Bagian terpenting adalah **satu transaksi** yang menjaga dua hal sekaligus.
+2. [`register.py`](../../app/lambdas/register.py): `register()` dan `my_registrations()`. Bagian terpenting adalah **satu transaksi** yang menjaga dua hal sekaligus (kuota dan anti-dobel). Anda harus bisa menuliskan kedua kondisinya di laporan dan menjelaskan mengapa jumlah seat tidak mungkin melebihi kuota.
 3. [`events.py`](../../app/lambdas/events.py): pemeriksaan grup pada `create_event` ketika `REQUIRE_AUTH=true`.
 
 ```bash
@@ -34,7 +34,9 @@ cd app && uv run pytest -m "level1 or level2" && cd ..
 uv run --project app python scripts/race_test.py --local      # harus mencetak PASS
 ```
 
-`race_test.py --local` menembak 50 pendaftaran paralel ke kegiatan berkuota 10. Jika Anda mencoba "baca jumlah dulu, lalu bandingkan di Python", Anda akan melihat `FAIL: oversold!`. Coba sendiri sekali, lalu perbaiki dengan transaksi.
+`race_test.py --local` menembak 50 pendaftaran paralel ke kegiatan berkuota 10.
+
+**Eksperimen (disarankan, 5 menit):** di `register.py`, ganti sementara kondisi `"attribute_exists(PK) AND #reg < #quota"` menjadi `"attribute_exists(PK) AND (#reg < #quota OR #reg >= #quota)"` (artinya: kuota tidak lagi diperiksa), lalu jalankan `race_test.py --local` lagi. Anda akan melihat `FAIL: oversold!`. Kembalikan perubahan itu, jalankan lagi sampai `PASS`, dan catat di laporan mengapa pemeriksaan di *database* berhasil sedangkan "baca jumlah dulu, bandingkan di Python" tidak.
 
 ## Langkah 2 — Cognito user pool
 

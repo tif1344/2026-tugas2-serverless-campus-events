@@ -22,20 +22,20 @@ Mengapa antrean? Bayangkan SNS atau jaringan lambat selama 5 detik pada saat 500
 
 ---
 
-## Langkah 1 — Kode
+## Langkah 1 — Baca kode dan jalankan tes
 
-Kerjakan semua `TODO (Level 3)`:
+Kode sudah disediakan. Bacalah:
 
 1. [`keys.py`](../../app/lambdas/keys.py): `event_registrations_query` dan `notification_marker_key`.
-2. [`register.py`](../../app/lambdas/register.py): `send_registration_message` (jangan menggagalkan pendaftaran bila pengiriman gagal).
-3. [`notifier.py`](../../app/lambdas/notifier.py): `process` dengan **idempotensi**.
+2. [`register.py`](../../app/lambdas/register.py): `send_registration_message` (tidak menggagalkan pendaftaran bila pengiriman gagal; ia hanya aktif bila `QUEUE_URL` diisi).
+3. [`notifier.py`](../../app/lambdas/notifier.py): `process` dengan **idempotensi** (penanda di DynamoDB).
 4. [`reminder.py`](../../app/lambdas/reminder.py): handler, termasuk membaca semua halaman hasil `Query`.
 
 ```bash
 cd app && uv run pytest        # seluruh tes harus lulus, termasuk -m level3
 ```
 
-Bacalah tes `test_same_message_twice_sends_one_email` dan `test_failed_publish_can_be_retried_and_then_sends`. Keduanya menggambarkan dua kegagalan yang berlawanan: email ganda dan email hilang. Penanda idempotensi Anda harus mencegah yang pertama tanpa menyebabkan yang kedua.
+Bacalah tes `test_same_message_twice_sends_one_email` dan `test_failed_publish_can_be_retried_and_then_sends`. Keduanya menggambarkan dua kegagalan yang berlawanan: email ganda dan email hilang. Anda harus bisa menjelaskan bagaimana penanda idempotensi pada `notifier.py` mencegah yang pertama tanpa menyebabkan yang kedua.
 
 ## Langkah 2 — Antrean SQS dan DLQ
 

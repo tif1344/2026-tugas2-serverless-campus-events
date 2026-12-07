@@ -21,12 +21,12 @@
 
 ---
 
-## Step 1 — Code: `register.py`, `keys.py`, and `events.py`
+## Step 1 — Read the registration code and prove it with tests
 
-Complete every `TODO (Level 2)`:
+The code is provided. Read:
 
 1. [`keys.py`](../../app/lambdas/keys.py): `registration_key`, `registration_item_keys`, `user_registrations_query`.
-2. [`register.py`](../../app/lambdas/register.py): `register()` and `my_registrations()`. The key part is **one transaction** that protects two things at once.
+2. [`register.py`](../../app/lambdas/register.py): `register()` and `my_registrations()`. The key part is **one transaction** that protects two things at once (the quota and duplicate prevention). You must be able to write both conditions in your report and explain why the seat count cannot exceed the quota.
 3. [`events.py`](../../app/lambdas/events.py): the group check in `create_event` when `REQUIRE_AUTH=true`.
 
 ```bash
@@ -34,7 +34,9 @@ cd app && uv run pytest -m "level1 or level2" && cd ..
 uv run --project app python scripts/race_test.py --local      # must print PASS
 ```
 
-`race_test.py --local` fires 50 parallel registrations at an event with a quota of 10. If you try "read the count first, then compare in Python", you will see `FAIL: oversold!`. Try it once yourself, then fix it with the transaction.
+`race_test.py --local` fires 50 parallel registrations at an event with a quota of 10.
+
+**Experiment (recommended, 5 minutes):** in `register.py`, temporarily change the condition `"attribute_exists(PK) AND #reg < #quota"` to `"attribute_exists(PK) AND (#reg < #quota OR #reg >= #quota)"` (meaning: the quota is no longer checked), then run `race_test.py --local` again. You will see `FAIL: oversold!`. Undo the change, run it again until it prints `PASS`, and note in your report why a check inside the *database* works while "read the count first, then compare in Python" does not.
 
 ## Step 2 — Cognito user pool
 

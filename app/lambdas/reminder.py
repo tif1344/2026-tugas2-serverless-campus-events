@@ -1,6 +1,6 @@
 """Lambda `ce-<kelompok>-reminder`: called by EventBridge Scheduler the day before an event.
 
-The schedule's payload (its "input") is {"event_id": "e-101"}; it arrives as the Lambda event.
+Scheduler payload: {"event_id": "e-101"}
 """
 
 import os
@@ -10,14 +10,26 @@ from .common import init_request, log, sns, table
 
 
 def handler(event, context):
-    """TODO (Level 3):
-      1. event_id = event.get("event_id"); GetItem the event. Missing -> log a WARN
-         "reminder_event_not_found" and return {"event_id": ..., "registrants": 0, "sent": False}.
-      2. Count the registrants with table().query(**keys.event_registrations_query(event_id)).
-         A Query returns at most 1 MB per page: follow LastEvaluatedKey until it is absent.
-      3. sns().publish(TopicArn=os.environ["TOPIC_ARN"], Subject=..., Message=...) ONE message
-         saying the event is tomorrow and how many people registered.
-      4. Log "reminder_sent"; return {"event_id": ..., "registrants": n, "sent": True}.
-    """
     init_request(event, context)
-    raise NotImplementedError("TODO (Level 3): implement the reminder handler")
+    event_id = event.get("event_id")
+    meta = table().get_item(Key=keys.event_key(event_id)).get("Item") if event_id else None
+    if not meta:
+        log("WARN", "reminder_event_not_found", event_id=event_id)
+        return {"event_id": event_id, "registrants": 0, "sent": False}
+
+    query = keys.event_registrations_query(event_id)
+    count, start_key = 0, None
+    while True:
+        page = table().query(**query, **({"ExclusiveStartKey": start_key} if start_key else {}))
+        count += len(page.get("Items", []))
+        start_key = page.get("LastEvaluatedKey")
+        if not start_key:
+            break
+
+    sns().publish(
+        TopicArn=os.environ["TOPIC_ARN"],
+        Subject=f"Pengingat besok: {meta['title']}"[:100],
+        Message=f"Pengingat: \"{meta['title']}\" berlangsung besok ({meta['date']}). Peserta terdaftar: {count}.",
+    )
+    log("INFO", "reminder_sent", event_id=event_id, registrants=count)
+    return {"event_id": event_id, "registrants": count, "sent": True}

@@ -22,20 +22,20 @@ Why a queue? Imagine SNS or the network being slow for 5 seconds just as 500 peo
 
 ---
 
-## Step 1 — Code
+## Step 1 — Read the code and run the tests
 
-Complete every `TODO (Level 3)`:
+The code is provided. Read:
 
 1. [`keys.py`](../../app/lambdas/keys.py): `event_registrations_query` and `notification_marker_key`.
-2. [`register.py`](../../app/lambdas/register.py): `send_registration_message` (must not fail the registration if sending fails).
-3. [`notifier.py`](../../app/lambdas/notifier.py): `process` with **idempotency**.
+2. [`register.py`](../../app/lambdas/register.py): `send_registration_message` (it does not fail the registration if sending fails; it only runs when `QUEUE_URL` is set).
+3. [`notifier.py`](../../app/lambdas/notifier.py): `process` with **idempotency** (a marker in DynamoDB).
 4. [`reminder.py`](../../app/lambdas/reminder.py): the handler, including reading every page of the `Query` result.
 
 ```bash
 cd app && uv run pytest        # every test must pass, including -m level3
 ```
 
-Read the tests `test_same_message_twice_sends_one_email` and `test_failed_publish_can_be_retried_and_then_sends`. They describe two opposite failures: a duplicate email and a lost email. Your idempotency marker must prevent the first without causing the second.
+Read the tests `test_same_message_twice_sends_one_email` and `test_failed_publish_can_be_retried_and_then_sends`. They describe two opposite failures: a duplicate email and a lost email. You must be able to explain how the idempotency marker in `notifier.py` prevents the first without causing the second.
 
 ## Step 2 — The SQS queue and DLQ
 

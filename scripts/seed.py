@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Load the fictional sample events into your DynamoDB table.
 
-Uses YOUR app/lambdas/keys.py, so it only works once you implemented event_item_keys().
+Uses app/lambdas/keys.py (event_item_keys), so the stored items always match what the Lambdas query.
 Run from the repository root with your own IAM user credentials on your laptop:
 
     uv run --project app python scripts/seed.py --table ce-kelompok-a-table --region ap-southeast-3

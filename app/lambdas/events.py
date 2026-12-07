@@ -1,10 +1,4 @@
-"""Lambda `ce-<kelompok>-events`: list, read, and create events.
-
-Routes (HTTP API payload v2.0, `event["routeKey"]`):
-  GET  /events        public: upcoming events, soonest first
-  GET  /events/{id}   public: one event
-  POST /events        Level 1: anyone. Level 2: only the Cognito group `panitia`.
-"""
+"""Lambda `ce-<kelompok>-events`: list, read, and create events."""
 
 import os
 import re
@@ -32,12 +26,27 @@ def handler(event, context):
 
 
 def public(item):
-    """Only these fields may leave the API. Never return the raw DynamoDB item."""
     return {k: item[k] for k in PUBLIC_FIELDS if k in item}
 
 
+def list_events():
+    result = table().query(**keys.upcoming_events_query(today_wib()), Limit=50)
+    items = [public(i) for i in result.get("Items", [])]
+    log("INFO", "events_listed", count=len(items))
+    return response(200, {"events": items})
+
+
+def get_event(event):
+    event_id = (event.get("pathParameters") or {}).get("id", "")
+    item = table().get_item(Key=keys.event_key(event_id)).get("Item")
+    if not item:
+        log("INFO", "event_not_found", event_id=event_id)
+        return error(404, "event_not_found", "kegiatan tidak ditemukan")
+    return response(200, public(item))
+
+
 def validate(body):
-    """Return (clean_dict, None) or (None, message). Provided: input validation is not the lesson here."""
+    """Return (clean_dict, None) or (None, message)."""
     if body is None:
         return None, "body harus berupa JSON object"
     title = body.get("title")
@@ -59,26 +68,30 @@ def validate(body):
     return {"title": title.strip(), "date": date, "quota": quota, "location": location.strip()}, None
 
 
-def list_events():
-    # TODO (Level 1): Query the index from keys.upcoming_events_query(today_wib()) (Limit 50),
-    # map each item through public(), log an INFO line, return response(200, {"events": [...]}).
-    raise NotImplementedError("TODO (Level 1): implement list_events()")
-
-
-def get_event(event):
-    # TODO (Level 1): read path parameter "id", GetItem with keys.event_key(...).
-    # Not found -> error(404, "event_not_found", ...). Found -> response(200, public(item)).
-    raise NotImplementedError("TODO (Level 1): implement get_event()")
-
-
 def create_event(event):
-    # TODO (Level 1): validate(parse_body(event)); on a problem return error(400, "invalid_request", problem).
-    #   Build the item: keys.event_item_keys(...) + event_id ("e-" + 8 hex chars) + the clean fields
-    #   + "registered": 0 + created_by + created_at. Put it with ConditionExpression
-    #   "attribute_not_exists(PK)", log an INFO line, return response(201, public(item)).
-    #
-    # TODO (Level 2): when os.environ["REQUIRE_AUTH"] == "true", check BEFORE anything else:
-    #   no user_id(event)  -> error(401, "unauthorized", ...)
-    #   "panitia" not in groups(event) -> error(403, "forbidden", ...) and log a WARN.
-    #   (The API Gateway authorizer already rejects bad tokens; this is the second lock.)
-    raise NotImplementedError("TODO (Level 1/2): implement create_event()")
+    if os.environ.get("REQUIRE_AUTH", "false").lower() == "true":
+        uid = user_id(event)
+        if not uid:
+            return error(401, "unauthorized", "login diperlukan")
+        if "panitia" not in groups(event):
+            log("WARN", "create_event_forbidden", user_id=uid)
+            return error(403, "forbidden", "hanya panitia yang boleh membuat kegiatan")
+    else:
+        uid = user_id(event) or "anonymous"
+
+    clean, problem = validate(parse_body(event))
+    if problem:
+        return error(400, "invalid_request", problem)
+
+    event_id = "e-" + uuid.uuid4().hex[:8]
+    item = {
+        **keys.event_item_keys(event_id, clean["date"]),
+        "event_id": event_id,
+        **clean,
+        "registered": 0,
+        "created_by": uid,
+        "created_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+    }
+    table().put_item(Item=item, ConditionExpression="attribute_not_exists(PK)")
+    log("INFO", "event_created", event_id=event_id, quota=clean["quota"])
+    return response(201, public(item))

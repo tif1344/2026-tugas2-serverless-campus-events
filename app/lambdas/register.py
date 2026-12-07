@@ -1,9 +1,4 @@
-"""Lambda `ce-<kelompok>-register`: sign up for an event and list my registrations.
-
-Routes:
-  POST /events/{id}/register   logged-in users only
-  GET  /me/registrations       logged-in users only
-"""
+"""Lambda `ce-<kelompok>-register`: sign up for an event and list my registrations."""
 
 import json
 import os
@@ -26,45 +21,85 @@ def handler(event, context):
 
 
 def register(event):
-    """Take one seat, exactly once per user, never beyond the quota.
+    uid = user_id(event)
+    if not uid:
+        return error(401, "unauthorized", "login diperlukan")
+    event_id = (event.get("pathParameters") or {}).get("id", "")
 
-    TODO (Level 2). Steps:
-      1. uid = user_id(event); none -> error(401, "unauthorized", ...).
-      2. Read the event (GetItem, keys.event_key). Missing -> error(404, "event_not_found", ...).
-      3. Build the registration item: keys.registration_item_keys(...) plus event_id, user_id,
-         title, date (copied from the event so "my registrations" needs no second read),
-         registered_at.
-      4. ONE call: table().meta.client.transact_write_items(TransactItems=[...]) with
-         a) Update on the event: SET registered = registered + 1
-            ConditionExpression: the item exists AND registered < quota
-         b) Put of the registration with ConditionExpression attribute_not_exists(PK)
-         Use ExpressionAttributeNames for "registered" and "quota".
-         Do NOT read the count and compare it in Python: two requests would both pass.
-      5. On ClientError with code TransactionCanceledException, e.response["CancellationReasons"]
-         lists one entry per TransactItem, in order. Index 1 failing -> 409 "already_registered";
-         index 0 failing -> 409 "quota_full". Log "registration_rejected_duplicate" /
-         "registration_rejected_quota" (a CloudWatch metric filter will count them in Level 5).
-         Any other error: re-raise.
-      6. Success: log "registration_created", call send_registration_message(item) (Level 3),
-         return response(201, {"event_id": ..., "registered_at": ...}).
-    """
-    raise NotImplementedError("TODO (Level 2): implement register()")
+    meta = table().get_item(Key=keys.event_key(event_id)).get("Item")
+    if not meta:
+        return error(404, "event_not_found", "kegiatan tidak ditemukan")
+
+    registered_at = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    reg_item = {
+        **keys.registration_item_keys(event_id, uid),
+        "event_id": event_id,
+        "user_id": uid,
+        "title": meta["title"],
+        "date": meta["date"],
+        "registered_at": registered_at,
+    }
+    name = os.environ["TABLE_NAME"]
+    try:
+        # One atomic transaction: take a seat (only if quota allows) AND record the
+        # registration (only if this user is not registered yet). Both or neither.
+        table().meta.client.transact_write_items(
+            TransactItems=[
+                {
+                    "Update": {
+                        "TableName": name,
+                        "Key": keys.event_key(event_id),
+                        "UpdateExpression": "SET #reg = #reg + :one",
+                        "ConditionExpression": "attribute_exists(PK) AND #reg < #quota",
+                        "ExpressionAttributeNames": {"#reg": "registered", "#quota": "quota"},
+                        "ExpressionAttributeValues": {":one": 1},
+                    }
+                },
+                {
+                    "Put": {
+                        "TableName": name,
+                        "Item": reg_item,
+                        "ConditionExpression": "attribute_not_exists(PK)",
+                    }
+                },
+            ]
+        )
+    except ClientError as exc:
+        if exc.response["Error"]["Code"] != "TransactionCanceledException":
+            raise
+        reasons = exc.response.get("CancellationReasons", [])
+        codes = [r.get("Code") for r in reasons]
+        if len(codes) > 1 and codes[1] == "ConditionalCheckFailed":
+            log("INFO", "registration_rejected_duplicate", event_id=event_id, user_id=uid)
+            return error(409, "already_registered", "Anda sudah terdaftar di kegiatan ini")
+        if codes and codes[0] == "ConditionalCheckFailed":
+            log("INFO", "registration_rejected_quota", event_id=event_id, user_id=uid)
+            return error(409, "quota_full", "kuota kegiatan sudah penuh")
+        raise
+
+    log("INFO", "registration_created", event_id=event_id, user_id=uid)
+    send_registration_message(reg_item)
+    return response(201, {"event_id": event_id, "registered_at": registered_at})
 
 
 def send_registration_message(reg_item):
-    """Level 3: tell the notifier that a registration happened.
-
-    TODO (Level 3):
-      * If os.environ has no QUEUE_URL, do nothing (Levels 1-2 run without a queue).
-      * Otherwise sqs().send_message(QueueUrl=..., MessageBody=json.dumps({...})) with
-        event_id, user_id, title, date, registered_at.
-      * A failure to send must NOT fail the registration: the seat is already booked. Catch
-        the exception, log an ERROR "queue_send_failed" (no secrets), and return normally.
-    """
-    return None  # replace with your implementation; until then no message is sent
+    """Level 3: tell the notifier a registration happened. Never fails the registration."""
+    queue_url = os.environ.get("QUEUE_URL")
+    if not queue_url:
+        return
+    body = {k: reg_item[k] for k in ("event_id", "user_id", "title", "date", "registered_at")}
+    try:
+        sqs().send_message(QueueUrl=queue_url, MessageBody=json.dumps(body))
+    except Exception as exc:  # the seat is already booked; do not undo it for an e-mail
+        log("ERROR", "queue_send_failed", event_id=reg_item["event_id"], error=type(exc).__name__)
 
 
 def my_registrations(event):
-    """TODO (Level 2): Query keys.user_registrations_query(uid); no user -> 401;
-    return response(200, {"registrations": [{event_id, title, date, registered_at}, ...]})."""
-    raise NotImplementedError("TODO (Level 2): implement my_registrations()")
+    uid = user_id(event)
+    if not uid:
+        return error(401, "unauthorized", "login diperlukan")
+    items = table().query(**keys.user_registrations_query(uid)).get("Items", [])
+    mine = [
+        {k: i[k] for k in ("event_id", "title", "date", "registered_at") if k in i} for i in items
+    ]
+    return response(200, {"registrations": mine})

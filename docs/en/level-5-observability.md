@@ -31,7 +31,7 @@ Your logs are JSON, so one log line can become a metric. Open **CloudWatch → L
 - Filter name: `quota-rejections`
 - Metric namespace: `CampusEvent`; Metric name: `RegistrationRejectedQuota`; Metric value: `1`; Unit: Count.
 
-This is why your code writes `registration_rejected_quota` as a fixed `message` instead of a free-form sentence. Create one more metric filter on the `notifier` log group for `{ $.level = "ERROR" }`, with the metric name `NotifierErrors`.
+This is why the application code writes `registration_rejected_quota` as a fixed `message` instead of a free-form sentence. Create one more metric filter on the `notifier` log group for `{ $.level = "ERROR" }`, with the metric name `NotifierErrors`.
 
 ## Step 3 — Alarms (at least four)
 

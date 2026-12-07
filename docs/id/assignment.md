@@ -8,9 +8,9 @@
 
 Sebuah kampus ingin sistem pendaftaran kegiatan (seminar, workshop, lomba) yang tidak ambruk saat pendaftaran dibuka. Panitia membuat kegiatan dengan kuota terbatas, peserta login lalu mendaftar, dan setiap pendaftaran yang berhasil menghasilkan email konfirmasi. Sehari sebelum acara, peserta menerima pengingat.
 
-Tugas Anda adalah membangun sistem itu di AWS. Berbeda dengan Tugas 1, kali ini Anda **menulis sebagian kode** (handler Lambda dan desain tabel) dan **membuktikan** bahwa sistem Anda benar, tahan beban, dan bisa diamati lewat log.
+Tugas Anda adalah membangun sistem itu di AWS. Berbeda dengan Tugas 1, kali ini aplikasinya punya kode (handler Lambda dan desain tabel) yang **sudah disediakan lengkap**. Anda tidak menulis kode. Yang dinilai adalah kemampuan cloud Anda: **membangun, mengamankan, dan mengoperasikan** sistem itu di AWS, **memahami** cara kerja kodenya, serta **membuktikan** bahwa sistem Anda benar, tahan beban, dan bisa diamati lewat log.
 
-Kode awal ada di folder [`app/`](../../app): frontend statis yang sudah jadi, serta kerangka handler Lambda dengan bagian `TODO` yang harus Anda lengkapi. Semua kelompok membangun sistem yang sama, dengan data contoh yang fiktif.
+Kode awal ada di folder [`app/`](../../app): frontend statis yang sudah jadi, serta kode handler Lambda yang sudah lengkap beserta tes otomatisnya. Anda wajib **membaca dan memahami** kode itu (Anda akan ditanya), tetapi tidak perlu mengubahnya. Semua kelompok membangun sistem yang sama, dengan data contoh yang fiktif.
 
 Masalah yang dihadapi sistem ini adalah masalah nyata di industri:
 
@@ -24,9 +24,9 @@ Masalah yang dihadapi sistem ini adalah masalah nyata di industri:
 
 Setelah menyelesaikan tugas ini, Anda mampu:
 
-1. Merancang tabel DynamoDB dari *access pattern*, bukan dari daftar entitas.
+1. Membaca, menjelaskan, dan menguji desain tabel DynamoDB yang diturunkan dari *access pattern*, bukan dari daftar entitas.
 2. Membangun API serverless dengan API Gateway dan Lambda, dengan IAM *least privilege*.
-3. Mengamankan API dengan Cognito dan JWT, serta mencegah overbooking dengan *conditional write*.
+3. Mengamankan API dengan Cognito dan JWT, serta menjelaskan dan membuktikan bahwa *conditional write* mencegah overbooking.
 4. Memisahkan pekerjaan yang lambat dengan SQS, SNS, dan EventBridge, lengkap dengan *retry* dan *dead-letter queue*.
 5. Menempatkan aplikasi web di belakang Application Load Balancer di dua Availability Zone, dengan domain dan HTTPS.
 6. Mengamati dan mendiagnosis sistem dengan CloudWatch (log, metrik, alarm, dashboard).

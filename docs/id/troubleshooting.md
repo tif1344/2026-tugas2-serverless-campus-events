@@ -19,12 +19,12 @@ Kebiasaan pertama saat ada masalah: **baca log dulu, tebak kemudian.** Hampir se
 |---|---|---|
 | `Runtime.ImportModuleError: No module named 'lambdas'` | Struktur zip salah, atau handler salah | Folder `lambdas/` harus ada **di akar** zip (pakai `scripts/package.sh`); handler `lambdas.events.handler` |
 | `Handler 'lambda_handler' missing on module 'lambda_function'` | Handler masih bawaan | *Code → Runtime settings → Edit* → isi handler sesuai panduan |
-| Log: `NotImplementedError: TODO (Level 1)…` | Fungsi belum Anda kerjakan | Selesaikan `TODO` dan jalankan `uv run pytest -m level1` sebelum upload |
+| Log: `KeyError: 'TABLE_NAME'` | Environment variable fungsi belum diisi | *Configuration → Environment variables* → isi `TABLE_NAME` (dan `GROUP_NAME`) sesuai panduan |
 | `{"message":"Internal Server Error"}` | Lambda melempar galat | Buka log group fungsi, cari baris `ERROR`/traceback terbaru |
 | Log: `AccessDeniedException … not authorized to perform: dynamodb:Query` | Policy role kurang action, atau `Resource` tidak memuat **ARN indeks** | Tambahkan action, dan pastikan ada ARN `…/table/ce-GROUP-table/index/GSI1` |
 | Log: `ValidationException: The table does not have the specified index: GSI1` | Nama indeks salah, atau indeks masih *Creating* | Periksa nama (huruf besar `GSI1`) dan tunggu status *Active* |
 | Log: `ResourceNotFoundException` | `TABLE_NAME` salah, atau tabel di region lain | Periksa environment variable dan region fungsi |
-| `GET /events` mengembalikan `[]` padahal ada data | Tanggal seed sudah lewat (hanya kegiatan mendatang yang tampil), atau kunci GSI di `keys.py` tidak sama dengan data yang tersimpan | Cek item di *Explore items*; samakan `event_item_keys` dengan yang dipakai `seed.py`, lalu seed ulang |
+| `GET /events` mengembalikan `[]` padahal ada data | Tanggal seed sudah lewat (hanya kegiatan mendatang yang tampil), atau item yang Anda masukkan manual tidak memakai kunci dari `keys.py` | Cek item di *Explore items*; muat data lewat `seed.py` (ia memakai `keys.py`), bukan mengetik item sendiri |
 | `{"message":"Not Found"}` | Rute tidak ada, atau stage salah | Periksa daftar rute; pastikan memanggil URL stage `$default` (tanpa awalan nama stage) |
 | `{"message":"Forbidden"}` pada rute publik | Authorizer terlanjur dipasang di rute itu | Lepas authorizer dari `GET /events`, `GET /events/{id}`, `GET /status` |
 | Browser: *blocked by CORS policy* | Origin halaman belum diizinkan | Setel CORS API: origin persis seperti di bilah alamat (termasuk port) |
@@ -55,7 +55,7 @@ Kebiasaan pertama saat ada masalah: **baca log dulu, tebak kemudian.** Hampir se
 | `register` log: `queue_send_failed` + `AccessDenied` | Role `register` belum diberi `sqs:SendMessage` | Tambahkan statement `LEVEL3_SendRegistrationMessage` dan perbarui `QUEUE_URL` |
 | Pesan terus muncul kembali walau notifier "berhasil" | *Report batch item failures* tidak aktif sementara handler mengembalikan daftar gagal, atau handler melempar galat | Aktifkan opsi itu di trigger; periksa log |
 | Pembuatan trigger gagal: *visibility timeout must be ≥ function timeout* | Visibility timeout antrean lebih kecil dari timeout fungsi | Setel visibility timeout antrean ≥ timeout fungsi (60 detik vs 10 detik) |
-| Satu pendaftaran menghasilkan dua email | Penanda idempotensi tidak berfungsi (mis. kunci penanda tidak unik per `event_id` + `user_id`) | Jalankan `pytest -m level3`; periksa `notification_marker_key` |
+| Satu pendaftaran menghasilkan dua email | Email yang sama berlangganan dua kali di topic SNS, atau ada dua trigger SQS pada notifier, atau `TABLE_NAME` notifier menunjuk tabel lain (penanda tidak ditemukan) | Periksa *Subscriptions* topic, daftar *Triggers* fungsi, dan environment variable `TABLE_NAME`; jalankan `pytest -m level3` untuk memastikan kode tidak berubah |
 | Jadwal EventBridge tidak berjalan | Zona waktu salah, atau role scheduler tidak berhak memanggil fungsi | Periksa jam dan zona (Asia/Jakarta), dan *Schedule → Permissions*; lihat metrik `InvocationAttempts` |
 | `reminder` log: `reminder_event_not_found` | Payload jadwal salah | Payload harus JSON valid: `{"event_id": "e-102"}` |
 | Pesan langsung masuk DLQ | Notifier melempar galat di setiap percobaan | Periksa log, atau `SIMULATE_FAILURE` masih `true` |

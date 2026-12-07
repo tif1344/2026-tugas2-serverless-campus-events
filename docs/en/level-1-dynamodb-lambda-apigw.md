@@ -20,18 +20,19 @@ The order of work in this level is deliberately **design first, code second, cli
 
 ---
 
-## Step 1 — Write your access patterns (on paper)
+## Step 1 — Read the key design and fill in the access patterns (on paper)
 
-Copy [`deploy/dynamodb/access-patterns.template.md`](../../deploy/dynamodb/access-patterns.template.md) into your report and fill the empty columns for all six patterns. For each pattern, decide the operation (`GetItem` or `Query`), fill in PK and SK, and name the index it uses.
+Open [`app/lambdas/keys.py`](../../app/lambdas/keys.py). It is the **only place** that knows how items are laid out in the table; handlers just call its functions. Copy [`deploy/dynamodb/access-patterns.template.md`](../../deploy/dynamodb/access-patterns.template.md) into your report and fill the empty columns for all six patterns **by reading `keys.py`**: the operation (`GetItem` or `Query`), the contents of PK and SK, and the index used. Pattern 6 is one extra pattern of your own.
 
-The rule: **every pattern is answered by `GetItem` or `Query`. A `Scan` means your design is wrong.** The table contract is fixed: primary key `PK` + `SK`, and one index `GSI1` with `GSI1PK` + `GSI1SK` (all String). What you design is the *content* of those four attributes.
+The rule: **every pattern is answered by `GetItem` or `Query`. A `Scan` means the design is wrong.** The table contract is fixed: primary key `PK` + `SK`, and one index `GSI1` with `GSI1PK` + `GSI1SK` (all String). The provided code uses that contract; you must be able to explain *why* its contents were chosen (the questions under the template).
 
-## Step 2 — Code: `keys.py` and `events.py`
+## Step 2 — Understand the code and run the tests
 
-Open the [`app/lambdas/`](../../app/lambdas) folder. Complete the `TODO (Level 1)` parts:
+Open the [`app/lambdas/`](../../app/lambdas) folder and read, in order:
 
-1. [`keys.py`](../../app/lambdas/keys.py): `event_key`, `event_item_keys`, `upcoming_events_query` (the Level 2 and 3 functions come later). This is your table design expressed as code.
-2. [`events.py`](../../app/lambdas/events.py): `list_events`, `get_event`, and `create_event` (the Level 1 part).
+1. [`keys.py`](../../app/lambdas/keys.py): the table design expressed as code.
+2. [`events.py`](../../app/lambdas/events.py): `list_events`, `get_event`, and `create_event`. Notice that the event list uses a `Query` on `GSI1`, not a `Scan`.
+3. [`common.py`](../../app/lambdas/common.py): JSON logs, responses, and JWT claims.
 
 Run the tests **before** you deploy anything:
 
@@ -41,7 +42,7 @@ uv sync
 uv run pytest -m level1
 ```
 
-All `level1` tests must pass. Notice the test `test_list_never_uses_scan`: it records the DynamoDB operations you call and fails if any is a `Scan`.
+All `level1` tests must pass **without you changing any code**. Notice the test `test_list_never_uses_scan`: it records the DynamoDB operations that are called and fails if any is a `Scan`. If a test fails, the cause is most likely your environment (Python version, `uv sync` not run), not the code.
 
 > Understanding `common.py` is mandatory. Read how `log()` works and why it drops fields named `token` or `password`. You will be asked.
 
@@ -75,7 +76,7 @@ In your report, explain each *statement* of the `events` policy and why `Resourc
 
 ## Step 5 — Create the Lambda functions
 
-Package your code:
+Package the application code:
 
 ```bash
 bash scripts/package.sh       # produces build/ce-lambdas.zip

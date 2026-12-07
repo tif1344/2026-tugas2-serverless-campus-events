@@ -1,7 +1,7 @@
 [project]
 name = "campusevent"
 version = "0.1.0"
-description = "Tugas 2 TIF1344: CampusEvent serverless starter (Lambda handlers + tests)"
+description = "Tugas 2 TIF1344: CampusEvent serverless system (Lambda handlers + tests)"
 requires-python = ">=3.12"
 # boto3 is already present in the AWS Lambda Python runtime, so it is only a
 # dev dependency here (needed for local tests).

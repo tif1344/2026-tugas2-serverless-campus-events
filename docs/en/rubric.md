@@ -8,8 +8,8 @@ Levels are graded in order. A level only counts if the previous level works comp
 
 | Criterion | Points | Full marks if |
 |---|---|---|
-| Table design | 8 | The access-pattern document lists ≥5 patterns, each answered by `Query`/`GetItem` (not `Scan`); one table with PK/SK and one GSI that fits the patterns; on-demand mode; sample items stored |
-| Lambda + IAM | 9 | The `events` handler is complete (list, detail, create) and passes the local tests; **one IAM role per function**, DynamoDB permissions limited to `GetItem`/`Query`/`PutItem` as that function needs, `Resource` is the table/index ARN (not `*`) |
+| Table design | 8 | The access-pattern table is filled in correctly for all six patterns from `keys.py` (`Query`/`GetItem`, not `Scan`; PK, SK, index) and the key-design explanation is right; the table follows the contract (PK/SK, one GSI named `GSI1`, on-demand); sample items stored with `seed.py` |
+| Lambda + IAM | 9 | The `events` function is deployed from `scripts/package.sh` (correct handler and environment variables), and `uv run pytest -m level1` passes on your laptop; **one IAM role per function**, DynamoDB permissions limited to `GetItem`/`Query`/`PutItem` as that function needs, `Resource` is the table/index ARN (not `*`) |
 | API Gateway | 6 | HTTP API with routes `GET /events`, `GET /events/{id}`, `POST /events`, `GET /status`; correct Lambda integrations; correct status codes (200/201/400/404) |
 | Logs + status | 3 | Structured JSON logs containing `request_id` and log level, with no personal data or tokens; log retention 7 days; `/status` shows Level 1 and the group name |
 | Report & questions | 4 | Correct diagram, complete evidence, answers show understanding |
@@ -19,7 +19,7 @@ Levels are graded in order. A level only counts if the previous level works comp
 | Criterion | Points | Full marks if |
 |---|---|---|
 | Cognito & authorizer | 6 | User pool with `panitia` and `peserta` groups; app client without a secret; JWT authorizer attached; `POST /events` succeeds only for `panitia` (participants get 403, no token gets 401); CORS allows only `https://app.<domain>` on authorised routes |
-| Conditional write | 7 | `POST /events/{id}/register` uses `ConditionExpression`/`TransactWriteItems` for the quota and duplicate prevention; `scripts/race_test.py` (50 parallel requests, quota 10) yields **exactly 10** successes; 409 responses distinguish "quota full" from "already registered" |
+| Conditional write | 7 | the `register` function is deployed; the report writes down both transaction conditions (`ConditionExpression`/`TransactWriteItems`) and correctly explains why the quota cannot be exceeded; `scripts/race_test.py` (50 parallel requests, quota 10) yields **exactly 10** successes; 409 responses distinguish "quota full" from "already registered" |
 | API domain | 4 | `https://api.<domain>` works with a valid ACM certificate, correct custom domain and API mapping, and a Route 53 record pointing at API Gateway; the frontend calls the API through this domain |
 | Report & questions | 3 | Updated diagram, evidence, answers |
 
@@ -28,7 +28,7 @@ Levels are graded in order. A level only counts if the previous level works comp
 | Criterion | Points | Full marks if |
 |---|---|---|
 | SQS + DLQ | 6 | Main queue and DLQ with `maxReceiveCount` 3; the `register` Lambda sends a message after the item is stored; the registration still succeeds (201) if sending to the queue fails, and that failure is logged |
-| Idempotent notifier + SNS | 7 | The notifier Lambda is triggered by SQS, uses `ReportBatchItemFailures`, does not send duplicate emails for the same message (shown by a test), and sends the confirmation email through SNS; its role has only the permissions it needs |
+| Idempotent notifier + SNS | 7 | The notifier Lambda is triggered by SQS, uses `ReportBatchItemFailures`, does not send duplicate emails for the same message (shown by a test, and you explain how the idempotency marker works), and sends the confirmation email through SNS; its role has only the permissions it needs |
 | EventBridge Scheduler | 3 | A one-time schedule triggers the reminder Lambda; the reminder email arrives; the scheduler role has limited permissions |
 | DLQ/redrive drill | 2 | The notifier is made to fail on purpose, the message is shown to land in the DLQ after 3 attempts, then is redriven to the main queue and processed successfully |
 | Report & questions | 2 | Updated diagram, evidence, answers |

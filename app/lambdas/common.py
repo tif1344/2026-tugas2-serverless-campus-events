@@ -1,4 +1,4 @@
-"""Shared helpers for every CampusEvent Lambda function. Provided to students; do not rewrite.
+"""Shared helpers for every CampusEvent Lambda function. Provided complete; you do not need to change it, but you must understand it.
 
 What is here:
   * structured JSON logging that never writes tokens or passwords,

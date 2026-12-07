@@ -20,18 +20,19 @@ Urutan kerja Level ini sengaja **desain dulu, kode kedua, klik ketiga**. Jangan 
 
 ---
 
-## Langkah 1 — Tulis access pattern (di atas kertas)
+## Langkah 1 — Baca desain kunci dan isi access pattern (di atas kertas)
 
-Salin [`deploy/dynamodb/access-patterns.template.md`](../../deploy/dynamodb/access-patterns.template.md) ke laporan Anda dan isi kolom kosong untuk keenam pola. Untuk setiap pola, tentukan operasi (`GetItem` atau `Query`), isi PK dan SK, dan indeks yang dipakai.
+Buka [`app/lambdas/keys.py`](../../app/lambdas/keys.py). Berkas ini **satu-satunya tempat** yang tahu bagaimana item disusun di tabel; handler hanya memanggil fungsinya. Salin [`deploy/dynamodb/access-patterns.template.md`](../../deploy/dynamodb/access-patterns.template.md) ke laporan Anda dan isi kolom kosong untuk keenam pola **dengan membaca `keys.py`**: operasi (`GetItem` atau `Query`), isi PK dan SK, dan indeks yang dipakai. Pola ke-6 adalah satu pola tambahan buatan Anda sendiri.
 
-Aturannya: **setiap pola dijawab oleh `GetItem` atau `Query`. `Scan` berarti desain Anda salah.** Kontrak tabel sudah ditetapkan: kunci utama `PK` + `SK`, dan satu indeks `GSI1` dengan `GSI1PK` + `GSI1SK` (semuanya String). Yang Anda rancang adalah *isi* keempat atribut itu.
+Aturannya: **setiap pola dijawab oleh `GetItem` atau `Query`. `Scan` berarti desain salah.** Kontrak tabel sudah ditetapkan: kunci utama `PK` + `SK`, dan satu indeks `GSI1` dengan `GSI1PK` + `GSI1SK` (semuanya String). Kode yang disediakan memakai kontrak itu; Anda yang harus bisa menjelaskan *mengapa* isinya dipilih seperti itu (pertanyaan di bawah templat).
 
-## Langkah 2 — Kode: `keys.py` dan `events.py`
+## Langkah 2 — Pahami kode dan jalankan tes
 
-Buka folder [`app/lambdas/`](../../app/lambdas). Kerjakan bagian `TODO (Level 1)`:
+Buka folder [`app/lambdas/`](../../app/lambdas) dan baca, berurutan:
 
-1. [`keys.py`](../../app/lambdas/keys.py): `event_key`, `event_item_keys`, `upcoming_events_query` (fungsi Level 2 dan 3 dikerjakan nanti). Inilah desain tabel Anda dalam bentuk kode.
-2. [`events.py`](../../app/lambdas/events.py): `list_events`, `get_event`, dan `create_event` (bagian Level 1).
+1. [`keys.py`](../../app/lambdas/keys.py): desain tabel dalam bentuk kode.
+2. [`events.py`](../../app/lambdas/events.py): `list_events`, `get_event`, dan `create_event`. Perhatikan bahwa daftar kegiatan memakai `Query` pada `GSI1`, bukan `Scan`.
+3. [`common.py`](../../app/lambdas/common.py): log JSON, respons, dan klaim JWT.
 
 Jalankan tes **sebelum** men-deploy apa pun:
 
@@ -41,7 +42,7 @@ uv sync
 uv run pytest -m level1
 ```
 
-Semua tes `level1` harus lulus. Perhatikan tes `test_list_never_uses_scan`: ia mencatat operasi DynamoDB yang Anda panggil dan gagal jika ada `Scan`.
+Semua tes `level1` harus lulus **tanpa Anda mengubah kode apa pun**. Perhatikan tes `test_list_never_uses_scan`: ia mencatat operasi DynamoDB yang dipanggil dan gagal jika ada `Scan`. Jika ada tes yang gagal, kemungkinan besar masalahnya di lingkungan Anda (versi Python, `uv sync` belum dijalankan), bukan di kode.
 
 > Memahami `common.py` itu wajib. Baca bagaimana `log()` bekerja dan mengapa ia membuang field bernama `token` atau `password`. Anda akan ditanya.
 
@@ -75,7 +76,7 @@ Di laporan, jelaskan setiap *statement* pada policy `events` dan mengapa `Resour
 
 ## Langkah 5 — Buat fungsi Lambda
 
-Bungkus kode Anda:
+Bungkus kode aplikasi:
 
 ```bash
 bash scripts/package.sh       # menghasilkan build/ce-lambdas.zip

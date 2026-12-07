@@ -29,7 +29,7 @@ Copy this structure into your document (Word, Google Docs, or LaTeX) and export 
 
 1. **The Level 1 architecture diagram** (draw.io or similar).
 2. **The access-pattern table** (6 patterns, completely filled in).
-3. **An explanation of the key design**: why your PK/SK/GSI1 look the way they do.
+3. **An explanation of the key design**: why the provided PK/SK/GSI1 are designed the way they are.
 4. **An IAM explanation**: each *statement* of the `events` policy, and the comparison with the bad example.
 5. **The evidence** from [Level 1](level-1-dynamodb-lambda-apigw.md#evidence-for-the-report) and the **break-it drill** (the error, where you found it, how long it took).
 6. **Answers to Questions 1–4** (in your own words).

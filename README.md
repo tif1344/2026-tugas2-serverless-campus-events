@@ -20,8 +20,8 @@ Cloud Computing (TIF1344X)
 ```
 app/
   frontend/        Situs statis (sudah jadi); ubah hanya config.js   · Static site (ready); edit config.js only
-  lambdas/         Kerangka fungsi Lambda dengan TODO untuk Anda      · Lambda skeletons with TODOs for you
-    keys.py        Satu-satunya tempat desain kunci tabel (milik Anda) · The only place the table key design lives (yours)
+  lambdas/         Kode fungsi Lambda, lengkap (baca dan pahami)      · Complete Lambda code (read and understand it)
+    keys.py        Satu-satunya tempat desain kunci tabel             · The only place the table key design lives
     common.py      Log JSON, respons, klaim JWT (disediakan)          · JSON logs, responses, JWT claims (provided)
   tests/           pytest + moto, ditandai level1/level2/level3       · pytest + moto, marked level1/level2/level3
 deploy/
@@ -46,7 +46,7 @@ uv run pytest -m "level1 or level2"      # sampai Level 2
 uv run pytest                            # semua level
 ```
 
-Sebelum Anda mengisi `TODO`, tes gagal dengan pesan `NotImplementedError: TODO (Level N): ...` yang menunjuk fungsi mana yang harus Anda kerjakan. Itu normal. Tujuan Anda: semua tes level yang sedang Anda kerjakan lulus **sebelum** meng-upload kode ke Lambda.
+Kode sudah lengkap, jadi semua tes harus lulus **tanpa Anda mengubah apa pun**. Jalankan tes sebelum meng-upload kode ke Lambda; tes yang gagal biasanya berarti masalah di lingkungan laptop Anda.
 
 Mencoba tampilan situs di laptop (tanpa AWS, daftar kegiatan akan menampilkan pesan galat sampai API Anda ada):
 
@@ -55,7 +55,7 @@ cd app/frontend
 python3 -m http.server 8080              # buka http://127.0.0.1:8080
 ```
 
-Uji balapan (*race test*) tanpa akun AWS, terhadap kode Anda sendiri:
+Uji balapan (*race test*) tanpa akun AWS, terhadap kode aplikasi:
 
 ```bash
 uv run --project app python scripts/race_test.py --local
@@ -84,7 +84,7 @@ uv run pytest -m "level1 or level2"      # up to Level 2
 uv run pytest                            # every level
 ```
 
-Until you fill in the `TODO`s, tests fail with `NotImplementedError: TODO (Level N): ...`, which points at the function you still have to write. That is normal. Your goal: all tests of the level you are working on pass **before** you upload the code to Lambda.
+The code is complete, so every test must pass **without you changing anything**. Run the tests before you upload the code to Lambda; a failing test usually means a problem in your laptop environment.
 
 Try the site on your laptop (no AWS needed; the event list shows an error message until your API exists):
 
@@ -93,7 +93,7 @@ cd app/frontend
 python3 -m http.server 8080              # open http://127.0.0.1:8080
 ```
 
-Run the race test without an AWS account, against your own code:
+Run the race test without an AWS account, against the application code:
 
 ```bash
 uv run --project app python scripts/race_test.py --local
