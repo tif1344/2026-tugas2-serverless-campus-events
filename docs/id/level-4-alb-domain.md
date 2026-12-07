@@ -133,7 +133,7 @@ Anda harus melihat **dua nama host berbeda** bergantian. Lalu alur penuh dari br
 
 Catat garis waktu (jam berapa stop, kapan *unhealthy*, kapan *healthy* lagi) di laporan.
 
-> ⚠️ **Biaya ALB dan EC2.** Keduanya ditagih per jam selama ada dan dipotong dari kredit akun Anda. **Rencanakan Level 4 sebagai satu sesi pendek**: siapkan dulu semua langkah tertulis, bangun, ambil seluruh bukti dan rekam video, lalu hapus. Jika Anda berhenti mengerjakan lebih dari sehari, atau di luar jendela penilaian dosen, **hapus ALB dan kedua EC2** mengikuti urutan di [cleanup](troubleshooting.md#cleanup). Anda boleh membangunnya lagi nanti: Level 0–3 (domain, API, Cognito, antrean) tidak ikut terhapus dan nyaris gratis.
+> ⚠️ **Biaya ALB dan EC2.** Keduanya ditagih per jam selama ada dan dipotong dari kredit akun Anda. **Rencanakan Level 4 sebagai satu sesi pendek**: siapkan dulu semua langkah tertulis, bangun, ambil seluruh bukti (screenshot), lalu hapus. Jika Anda berhenti mengerjakan lebih dari sehari, atau di luar jendela penilaian dosen, **hapus ALB dan kedua EC2** mengikuti urutan di [cleanup](troubleshooting.md#cleanup). Anda boleh membangunnya lagi nanti: Level 0–3 (domain, API, Cognito, antrean) tidak ikut terhapus dan nyaris gratis.
 
 ---
 

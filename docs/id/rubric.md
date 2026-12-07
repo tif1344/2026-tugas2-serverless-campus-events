@@ -40,7 +40,7 @@ Level dinilai secara berurutan. Sebuah level hanya dihitung jika level sebelumny
 | Jaringan + security group | 4 | VPC sendiri dengan 2 subnet publik di 2 AZ dan IGW; `alb-sg` menerima 80/443 dari mana saja; `web-sg` menerima HTTP **hanya dari `alb-sg`**; tidak ada port 22 terbuka ke `0.0.0.0/0`; tidak ada NAT Gateway |
 | ALB + health check | 4 | ALB dengan target group berisi 2 instance di 2 AZ, health check `/healthz` hijau, path rule/fixed-response berfungsi |
 | Domain + HTTPS | 4 | `https://app.<domain>/` memakai sertifikat ACM yang valid lewat alias Route 53; HTTP 80 di-*redirect* ke HTTPS; frontend memuat tanpa *mixed content* dan memanggil `api.<domain>` |
-| Uji failover | 2 | Satu instance dihentikan saat situs diakses; situs tetap melayani; status target berubah *unhealthy* lalu pulih; terbukti di screenshot/video |
+| Uji failover | 2 | Satu instance dihentikan saat situs diakses; situs tetap melayani; status target berubah *unhealthy* lalu pulih; terbukti di screenshot |
 | Laporan & pertanyaan | 1 | Diagram diperbarui, bukti, jawaban |
 
 ## Level 5 — Observability + arsitektur (+15, maks 100)
@@ -66,11 +66,11 @@ Level dinilai secara berurutan. Sebuah level hanya dihitung jika level sebelumny
 
 | Masalah | Poin |
 |---|---|
-| AWS access key ditemukan di server, di kode, di file konfigurasi, atau terlihat di laporan/video | −10 |
+| AWS access key ditemukan di server, di kode, di file konfigurasi, atau terlihat di laporan | −10 |
 | SSH (22) terbuka untuk `0.0.0.0/0` | −5 |
 | Nama resource tidak memuat nama kelompok | −5 |
 | Anggota kelompok berbagi login root account, bukan memakai IAM user masing-masing | −5 |
-| Password, token JWT, atau secret terlihat di laporan/video | −5 |
+| Password, token JWT, atau secret terlihat di laporan | −5 |
 | `Action: *` atau `Resource: *` pada policy IAM fungsi Lambda (kecuali yang memang wajib) | −5 |
 | Token atau data pribadi (email lengkap, password) tercetak di log | −5 |
 | `Scan` dipakai pada jalur utama (daftar kegiatan atau pendaftaran) | −3 |

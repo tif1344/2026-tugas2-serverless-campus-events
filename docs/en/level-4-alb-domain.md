@@ -133,7 +133,7 @@ You must see **two different host names** alternating. Then the full flow from t
 
 Record the timeline (what time you stopped it, when it went *unhealthy*, when it was *healthy* again) in your report.
 
-> ⚠️ **ALB and EC2 cost.** Both are billed per hour for as long as they exist and are deducted from your account credits. **Plan Level 4 as one short session**: prepare every written step first, build, take all the evidence and record the video, then delete. If you stop working for more than a day, or outside the lecturer's grading window, **delete the ALB and both EC2 instances** following the order in [cleanup](troubleshooting.md#cleanup). You may rebuild them later: Levels 0–3 (domain, API, Cognito, queue) are not deleted with them and cost almost nothing.
+> ⚠️ **ALB and EC2 cost.** Both are billed per hour for as long as they exist and are deducted from your account credits. **Plan Level 4 as one short session**: prepare every written step first, build, take all the evidence (screenshots), then delete. If you stop working for more than a day, or outside the lecturer's grading window, **delete the ALB and both EC2 instances** following the order in [cleanup](troubleshooting.md#cleanup). You may rebuild them later: Levels 0–3 (domain, API, Cognito, queue) are not deleted with them and cost almost nothing.
 
 ---
 

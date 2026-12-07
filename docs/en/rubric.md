@@ -40,7 +40,7 @@ Levels are graded in order. A level only counts if the previous level works comp
 | Network + security groups | 4 | Own VPC with 2 public subnets in 2 AZs and an IGW; `alb-sg` accepts 80/443 from anywhere; `web-sg` accepts HTTP **only from `alb-sg`**; no port 22 open to `0.0.0.0/0`; no NAT Gateway |
 | ALB + health check | 4 | ALB with a target group of 2 instances in 2 AZs, green `/healthz` health check, working path rule/fixed response |
 | Domain + HTTPS | 4 | `https://app.<domain>/` uses a valid ACM certificate through a Route 53 alias; HTTP 80 *redirects* to HTTPS; the frontend loads without *mixed content* and calls `api.<domain>` |
-| Failover test | 2 | One instance is stopped while the site is being accessed; the site keeps serving; the target status changes to *unhealthy* and recovers; shown in a screenshot/video |
+| Failover test | 2 | One instance is stopped while the site is being accessed; the site keeps serving; the target status changes to *unhealthy* and recovers; shown in a screenshot |
 | Report & questions | 1 | Updated diagram, evidence, answers |
 
 ## Level 5 — Observability + architecture (+15, max 100)
@@ -66,11 +66,11 @@ Levels are graded in order. A level only counts if the previous level works comp
 
 | Issue | Points |
 |---|---|
-| An AWS access key found on a server, in code, in a config file, or visible in the report/video | −10 |
+| An AWS access key found on a server, in code, in a config file, or visible in the report | −10 |
 | SSH (22) open to `0.0.0.0/0` | −5 |
 | Resource names do not contain the group name | −5 |
 | Group members share the root account login instead of their own IAM users | −5 |
-| A password, JWT token, or secret visible in the report/video | −5 |
+| A password, JWT token, or secret visible in the report | −5 |
 | `Action: *` or `Resource: *` in a Lambda function's IAM policy (except where genuinely required) | −5 |
 | A token or personal data (full email address, password) printed in logs | −5 |
 | `Scan` used on a main path (listing events or registrations) | −3 |

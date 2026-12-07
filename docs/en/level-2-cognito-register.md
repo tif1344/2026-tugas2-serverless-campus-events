@@ -89,7 +89,7 @@ aws cognito-idp admin-add-user-to-group --region $R --user-pool-id $POOL --usern
 aws cognito-idp admin-add-user-to-group --region $R --user-pool-id $POOL --username peserta1@example.id --group-name peserta
 ```
 
-Get tokens (**never paste a token into the report or video**; it is a temporary access key):
+Get tokens (**never paste a token into the report or a screenshot**; it is a temporary access key):
 
 ```bash
 token() { aws cognito-idp initiate-auth --region $R --client-id $CLIENT --auth-flow USER_PASSWORD_AUTH \

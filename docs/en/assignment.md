@@ -129,14 +129,9 @@ Submit through Google Classroom before **week 14, 28 December 2026** (grading ta
    - short answers to the **Questions** for that level (in your own words).
 
    For Level 5, add a 3–4 page **architecture report**: one ADR, a cost estimate, a Well-Architected reflection, and a multicloud equivalents table.
-2. **Demo video** (8–12 minutes, YouTube *unlisted* or Google Drive link). **Every member** presents a part. The video shows:
-   - `https://app.<domain>/` and `https://api.<domain>/status` online,
-   - one complete flow: an organiser creates an event, a participant registers, the confirmation email arrives,
-   - the AWS console for each key resource and the CloudWatch logs from that flow,
-   - one *break-it drill* for the last level you completed.
-3. **Public URL** `https://app.<domain>/`. Because the ALB and EC2 are billed per hour, this URL **only has to be up during the grading window** announced by the lecturer (about 3 days, starting **week 14, 28 December 2026**). Outside that window, **delete the ALB and both EC2 instances** ([cleanup](troubleshooting.md#cleanup)); the Level 4 part is then graded from your demo video and report. Do not switch Level 4 on earlier than you need to build and record it.
+2. **Public URL** `https://app.<domain>/`. Because the ALB and EC2 are billed per hour, this URL **only has to be up during the grading window** announced by the lecturer (about 3 days, starting **week 14, 28 December 2026**). Outside that window, **delete the ALB and both EC2 instances** ([cleanup](troubleshooting.md#cleanup)); the Level 4 part is then graded from the evidence (screenshots) in your report. Do not switch Level 4 on earlier than you need to build it and take the evidence.
 
-Never show passwords, JWT tokens, or AWS access keys in the report or video. Blur them if they appear on screen by accident.
+Never show passwords, JWT tokens, or AWS access keys in the report. Blur them if they appear in a screenshot by accident.
 
 ## Rules
 

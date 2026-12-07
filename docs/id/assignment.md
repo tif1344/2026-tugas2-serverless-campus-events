@@ -129,14 +129,9 @@ Kumpulkan melalui Google Classroom sebelum **pekan ke-14, 28 Desember 2026** (pe
    - jawaban singkat untuk bagian **Pertanyaan** pada level tersebut (dengan kata-kata sendiri).
 
    Untuk Level 5, tambahkan **laporan arsitektur** 3–4 halaman: satu ADR, estimasi biaya, refleksi Well-Architected, dan tabel padanan multicloud.
-2. **Video demo** (8–12 menit, link YouTube *unlisted* atau Google Drive). **Setiap anggota** mempresentasikan sebagian. Video menunjukkan:
-   - `https://app.<domain>/` dan `https://api.<domain>/status` yang sudah online,
-   - satu alur lengkap: panitia membuat kegiatan, peserta daftar, email konfirmasi tiba,
-   - konsol AWS untuk setiap resource penting dan log CloudWatch dari alur tadi,
-   - satu *break-it drill* sesuai level terakhir yang Anda kerjakan.
-3. **URL publik** `https://app.<domain>/`. Karena ALB dan EC2 ditagih per jam, URL ini **hanya wajib menyala selama jendela penilaian** yang diumumkan dosen (sekitar 3 hari, mulai **pekan ke-14, 28 Desember 2026**). Di luar jendela itu, **hapus ALB dan kedua EC2** ([cleanup](troubleshooting.md#cleanup)); bagian Level 4 dinilai dari video demo dan laporan Anda. Jangan menyalakan Level 4 lebih awal dari yang dibutuhkan untuk mengerjakan dan merekamnya.
+2. **URL publik** `https://app.<domain>/`. Karena ALB dan EC2 ditagih per jam, URL ini **hanya wajib menyala selama jendela penilaian** yang diumumkan dosen (sekitar 3 hari, mulai **pekan ke-14, 28 Desember 2026**). Di luar jendela itu, **hapus ALB dan kedua EC2** ([cleanup](troubleshooting.md#cleanup)); bagian Level 4 dinilai dari bukti (screenshot) di laporan Anda. Jangan menyalakan Level 4 lebih awal dari yang dibutuhkan untuk mengerjakan dan mengambil buktinya.
 
-Jangan pernah menampilkan password, token JWT, atau AWS access key di laporan maupun video. Samarkan (*blur*) jika terlanjur muncul di layar.
+Jangan pernah menampilkan password, token JWT, atau AWS access key di laporan. Samarkan (*blur*) jika terlanjur muncul di screenshot.
 
 ## Aturan
 

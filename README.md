@@ -1,5 +1,4 @@
-# Tugas 2: Sistem Pendaftaran Kegiatan Serverless di AWS
-# _Assignment 2: Serverless Event Registration System on AWS_
+# Tugas 2: Sistem Pendaftaran Kegiatan Serverless di AWS (_Assignment 2: Serverless Event Registration System on AWS_)
 
 Cloud Computing (TIF1344X)
 
