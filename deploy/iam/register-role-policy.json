@@ -1,0 +1,20 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "RegisterForEvents",
+      "Effect": "Allow",
+      "Action": ["dynamodb:GetItem", "dynamodb:Query", "dynamodb:UpdateItem", "dynamodb:PutItem"],
+      "Resource": [
+        "arn:aws:dynamodb:ap-southeast-3:ACCOUNT_ID:table/ce-GROUP-table",
+        "arn:aws:dynamodb:ap-southeast-3:ACCOUNT_ID:table/ce-GROUP-table/index/GSI1"
+      ]
+    },
+    {
+      "Sid": "LEVEL3_SendRegistrationMessage",
+      "Effect": "Allow",
+      "Action": "sqs:SendMessage",
+      "Resource": "arn:aws:sqs:ap-southeast-3:ACCOUNT_ID:ce-GROUP-registrations"
+    }
+  ]
+}

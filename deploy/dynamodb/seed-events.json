@@ -1,0 +1,9 @@
+{
+  "_note": "FICTIONAL sample data for the CampusEvent assignment. Not real events.",
+  "events": [
+    { "event_id": "e-101", "title": "Seminar Pengantar Cloud Computing", "date": "2027-03-10", "location": "Aula Gedung A", "quota": 200 },
+    { "event_id": "e-102", "title": "Workshop Deploy Lambda Pertama Anda", "date": "2027-03-12", "location": "Lab Komputer 2", "quota": 30 },
+    { "event_id": "e-103", "title": "Lomba Karya Tulis Ilmiah", "date": "2027-03-20", "location": "Ruang Sidang", "quota": 100 },
+    { "event_id": "e-104", "title": "Open House Prodi Informatika", "date": "2027-04-02", "location": "Halaman Kampus", "quota": 500 }
+  ]
+}

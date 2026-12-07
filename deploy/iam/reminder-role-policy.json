@@ -1,0 +1,17 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "ReadEventAndRegistrants",
+      "Effect": "Allow",
+      "Action": ["dynamodb:GetItem", "dynamodb:Query"],
+      "Resource": "arn:aws:dynamodb:ap-southeast-3:ACCOUNT_ID:table/ce-GROUP-table"
+    },
+    {
+      "Sid": "PublishReminder",
+      "Effect": "Allow",
+      "Action": "sns:Publish",
+      "Resource": "arn:aws:sns:ap-southeast-3:ACCOUNT_ID:ce-GROUP-notifications"
+    }
+  ]
+}

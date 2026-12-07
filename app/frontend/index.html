@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CampusEvent</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>CampusEvent</h1>
+    <span id="group" class="badge"></span>
+    <span id="who" class="who"></span>
+    <button id="logout" hidden>Keluar</button>
+  </header>
+
+  <main>
+    <p id="notice" class="notice" hidden></p>
+
+    <section id="auth" hidden>
+      <h2>Masuk</h2>
+      <form id="login-form">
+        <label>Email <input id="email" type="email" required autocomplete="username"></label>
+        <label>Password <input id="password" type="password" required minlength="8" autocomplete="current-password"></label>
+        <button type="submit">Masuk</button>
+        <button type="button" id="signup">Daftar akun</button>
+      </form>
+      <form id="confirm-form" hidden>
+        <p>Kode verifikasi sudah dikirim ke email Anda.</p>
+        <label>Kode <input id="code" inputmode="numeric" required></label>
+        <button type="submit">Konfirmasi</button>
+      </form>
+    </section>
+
+    <section>
+      <h2>Kegiatan mendatang</h2>
+      <ul id="events" class="cards"></ul>
+    </section>
+
+    <section id="mine-section" hidden>
+      <h2>Pendaftaran saya</h2>
+      <ul id="mine" class="cards"></ul>
+    </section>
+
+    <section id="create-section" hidden>
+      <h2>Buat kegiatan (panitia)</h2>
+      <form id="create-form">
+        <label>Judul <input name="title" required maxlength="120"></label>
+        <label>Tanggal <input name="date" type="date" required></label>
+        <label>Lokasi <input name="location" maxlength="120"></label>
+        <label>Kuota <input name="quota" type="number" min="1" max="10000" required></label>
+        <button type="submit">Simpan</button>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <span id="served-by"></span>
+    <span>Data contoh bersifat fiktif.</span>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

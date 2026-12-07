@@ -1,0 +1,13 @@
+__pycache__/
+.venv/
+.env
+.pytest_cache/
+.DS_Store
+*.zip
+build/
+.aws-sam/
+node_modules/
+
+# Instructor-only notes and the reference solution (never published to students)
+CLAUDE.local.md
+solution/

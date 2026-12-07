@@ -1,0 +1,8 @@
+{
+  "_comment": "FOR DISCUSSION ONLY. Do not attach this to anything. Explain in your report every way it is worse than events-role-policy.json.",
+  "Version": "2012-10-17",
+  "Statement": [
+    { "Effect": "Allow", "Action": "dynamodb:*", "Resource": "*" },
+    { "Effect": "Allow", "Action": "sns:*", "Resource": "*" }
+  ]
+}
