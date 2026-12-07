@@ -1,4 +1,5 @@
-# Tugas 2 · Assignment 2 — CampusEvent: Sistem Pendaftaran Kegiatan Serverless di AWS
+# Tugas 2: Sistem Pendaftaran Kegiatan Serverless di AWS
+# _Assignment 2: Serverless Event Registration System on AWS_
 
 Cloud Computing (TIF1344X)
 
